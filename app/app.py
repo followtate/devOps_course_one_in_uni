@@ -1,32 +1,26 @@
-import os
-import psycopg2
-from flask import Flask
-app = Flask(__name__)
+"""HTTP-приложение для проверки CI-конвейера."""
+from flask import Flask, jsonify
 
-def get_connection():
-    return psycopg2.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        dbname=os.getenv("POSTGRES_DB", "app"),
-        user=os.getenv("POSTGRES_USER", "app"),
-        password=os.getenv("POSTGRES_PASSWORD", "app"),
-    )
 
-@app.route("/health")
-def health():
-    return "ok\n"
+def create_app():
+    """Создаёт и настраивает экземпляр приложения."""
+    application = Flask(__name__)
 
-@app.route("/")
-def index():
-    conn = get_connection()
-    try:
-        with conn, conn.cursor() as cur:
-            cur.execute(
-                "CREATE TABLE IF NOT EXISTS visits ("
-                "id SERIAL PRIMARY KEY, visited_at TIMESTAMP DEFAULT now())"
-            )
-            cur.execute("INSERT INTO visits DEFAULT VALUES")
-            cur.execute("SELECT count(*) FROM visits")
-            count = cur.fetchone()[0]
-    finally:
-        conn.close()
-    return f"Hello from Docker, [Елин]! Visits: {count}\n"
+    @application.get("/health")
+    def health():
+        """Возвращает результат простой проверки жизнеспособности."""
+        return jsonify(status="ok")
+
+    @application.get("/")
+    def index():
+        """Возвращает сведения о службе."""
+        return jsonify(
+            service="devops-ci-app",
+            version="1.0.0",
+            status="running",
+        )
+
+    return application
+
+
+app = create_app()

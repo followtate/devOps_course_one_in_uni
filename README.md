@@ -1,9 +1,12 @@
 
-## Практическая работа № 9: CI и GitHub Pages
+## Практическая работа № 10: CI и публикация образа
 
-- исходники документации: `docs/`;
-- конфигурация MkDocs: `mkdocs.yml`;
-- CI: `.github/workflows/quality.yml`;
-- публикация: `.github/workflows/pages.yml`.
+Учебное Flask-приложение для проверки CI-конвейера.
 
-Каталог `site/` является результатом сборки и не хранится в Git.
+CI: Pylint → pytest → Docker build → smoke-test → GHCR.
+
+Публикация образа выполняется только из `main`. В Pull Request выполняются проверки без push.
+
+- health endpoint: `/health`;
+- образ: `ghcr.io/followtate/devops-ci-app`;
+- основной workflow: `.github/workflows/ci.yml`.
