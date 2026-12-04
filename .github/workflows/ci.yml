@@ -10,7 +10,7 @@ permissions:
       contents: read
       packages: write
 env:
-  IMAGE_NAME: ghcr.io/followtate/devops-ci-app
+  IMAGE_NAME: ghcr.io/followtate/devops-ci-app-v2
 
 jobs:
   lint:
