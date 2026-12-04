@@ -10,7 +10,7 @@ permissions:
       contents: read
       packages: write
 env:
-  IMAGE_NAME: ghcr.io/${{ github.repository }}
+  IMAGE_NAME: ghcr.io/followtate/devops-ci-app
 
 jobs:
   lint:
